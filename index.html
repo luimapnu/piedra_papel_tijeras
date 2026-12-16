@@ -6,6 +6,19 @@
     <title>Document</title>
 </head>
 <body>
-    
+    <script>
+        // funcion que devolvera como resultado el valor aleatorio que elija el ordenador
+        function getComputerChoice(){
+            let movimiento=Math.random();
+            if(movimiento<0.4){
+                return "Piedra";
+            }else if((movimiento >=0.4) && (movimiento<0.7)){
+                return "Papel";
+            }else{
+                return "Tijera";
+            }
+        }
+        console.log(getComputerChoice());
+    </script>
 </body>
 </html>
