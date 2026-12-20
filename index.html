@@ -33,7 +33,8 @@
 
         //funcion para jugar una ronda
         function playRound(computerChoice,humanChoice){
-            let humanChoice=humanChoice.toLowerCase();
+            humanChoice=humanChoice.toLowerCase();
+            computerChoice = computerChoice.toLowerCase();
             if (computerChoice ===humanChoice){
                 return "Empate";
             }
@@ -48,6 +49,21 @@
                 return "Gana el usuario";
             }
         }
+        const humanSelection=getHumanChoice();
+        const computerSelection=getComputerChoice();
+        playRound(humanSelection, computerSelection);
+
+        //Crear función que lleve el conteo de las rondas y los resultados
+
+        function playGame(){
+            playRound(getHumanChoice(), getComputerChoice());
+            playRound(getHumanChoice(), getComputerChoice());
+            playRound(getHumanChoice(), getComputerChoice());
+            playRound(getHumanChoice(), getComputerChoice());
+            playRound(getHumanChoice(), getComputerChoice());
+            console.log("Puntuación final -> Usuario: " + humanScore + " | Máquina: " + computerScore);
+        }
+        
         // cuando vaya avanzando en el codigo uso estos
         // git add .
         // git commit -m "Añadida función getComputerChoice"
