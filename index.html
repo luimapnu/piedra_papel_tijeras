@@ -25,8 +25,29 @@
             let movimiento=prompt("Eleije tu movimiento");
             return movimiento;
         }
-        
 
+        console.log(getHumanChoice());
+
+        let humanScore=0;
+        let computerScore=0;
+
+        //funcion para jugar una ronda
+        function playRound(computerChoice,humanChoice){
+            let humanChoice=humanChoice.toLowerCase();
+            if (computerChoice ===humanChoice){
+                return "Empate";
+            }
+            // condicionales cuando el ordenador gana
+            else if(computerChoice==="tijera" && humanChoice==="papel" || computerChoice==="piedra" && humanChoice==="tijera" || computerChoice==="papel" && humanChoice==="piedra"){
+                computerScore++;
+                return "Gana la maquina";
+            }
+            // condicionales cuando el usuario gana
+            else{
+                humanScore++;
+                return "Gana el usuario";
+            }
+        }
         // cuando vaya avanzando en el codigo uso estos
         // git add .
         // git commit -m "Añadida función getComputerChoice"
